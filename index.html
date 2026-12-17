@@ -120,7 +120,7 @@ function render(runs) {
       el('div', (gained > 0 ? '+' : '') + fmt(gained) + (today ? ' pontos hoje' : ' pontos em ' + day(last.date) + ' (não rodou hoje)'), 'ganho'));
     const dl = el('dl', '');
     [['Última execução', last.date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })],
-     ['PC', last.pc], ['Status', last.status]]
+     ['PC', last.pc]]
       .forEach(([k, v]) => dl.append(el('dt', k), el('dd', v)));
     card.append(dl);
     return card;
