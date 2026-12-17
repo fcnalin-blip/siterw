@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
 <meta name="referrer" content="no-referrer">
 <title>Meus pontos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27%23f5b301%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2732%27%20fill%3D%27%234a5be0%27/%3E%3Cg%20transform%3D%27translate%288%208%29%20scale%28.75%29%27%3E%3Cpath%20d%3D%27M18%208h28v14c0%2010-6%2017-14%2017s-14-7-14-17z%27/%3E%3Cpath%20d%3D%27M18%2013H8c0%2010%205%2015%2013%2015M46%2013h10c0%2010-5%2015-13%2015%27%20fill%3D%27none%27%20stroke%3D%27%23f5b301%27%20stroke-width%3D%275%27/%3E%3Cpath%20d%3D%27M28%2038h8v10h-8zM19%2048h26v9H19z%27/%3E%3Cpath%20d%3D%27M32%2013l3%206%206%201-4%205%201%206-6-3-6%203%201-6-4-5%206-1z%27%20fill%3D%27%23fff4c2%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#14233b;--soft:#56657d;--line:#d5deea;--pts:#0a5cc2;--good:#13734a;--warn:#96590a}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1726;--card:#182438;--ink:#e8eefa;--soft:#9fb0ca;--line:#2b3a55;--pts:#73b4ff;--good:#62d19b;--warn:#f0b556}}
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#1f2540;--soft:#69718c;--line:#e6e9f2;--accent:#4a5be0;--good:#157a55;--goodbg:#e3f6ed;--warn:#8a5600;--warnbg:#fff1d6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12141c;--card:#1c1f2b;--ink:#eef0f8;--soft:#a2a9c0;--line:#2d3143;--accent:#98a6ff;--good:#6fdcab;--goodbg:#173a2d;--warn:#ffc766;--warnbg:#41311296}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif;padding:20px}
-main{max-width:1100px;margin:auto}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-h1{font-size:1.35rem;margin:0}
-button{font:inherit;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
-input{font:inherit;width:100%;padding:10px;margin:4px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-form{max-width:440px;background:var(--card);padding:20px;border-radius:12px;margin-top:20px}
-#msg{color:var(--soft);min-height:1.5em}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
-article{background:var(--card);border-radius:14px;padding:18px;border-top:5px solid var(--good)}
-article.old{border-top-color:var(--warn)}
-h2{font-size:1rem;margin:0;overflow-wrap:anywhere}
-.saldo{font-size:clamp(3.2rem,15vw,4.4rem);font-weight:800;color:var(--pts);line-height:1.1;font-variant-numeric:tabular-nums;margin-top:8px}
-.ganho{font-size:1.2rem;font-weight:600;color:var(--good);margin-bottom:12px}
-.old .ganho{color:var(--warn)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;border-top:1px solid var(--line);padding-top:12px}
-dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
-details{margin-top:10px;color:var(--soft);font-size:.9rem;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"Segoe UI",system-ui,sans-serif;padding:28px 18px}
+main{max-width:1040px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header>.trofeu{width:44px;height:44px}
+h1{font-size:1.4rem;margin:0;flex:1;min-width:200px}
+button{font:inherit;font-weight:600;padding:9px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);cursor:pointer}
+input{font:inherit;width:100%;padding:11px;margin:4px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+form{max-width:420px;margin:24px auto;background:var(--card);padding:24px;border-radius:20px;border:1px solid var(--line)}
+#msg{color:var(--soft);min-height:1.5em;font-size:.9rem}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center;box-shadow:0 6px 20px #1f254012}
+article .trofeu{width:40px;height:40px;opacity:.35;filter:grayscale(1)}
+article.top .trofeu{opacity:1;filter:none}
+h2{font-size:.95rem;font-weight:600;color:var(--soft);margin:8px 0 0;overflow-wrap:anywhere}
+.saldo{font-size:clamp(3.4rem,15vw,4.4rem);font-weight:800;color:var(--accent);line-height:1.15;font-variant-numeric:tabular-nums}
+.ganho{display:inline-block;margin:6px 0 18px;padding:4px 14px;border-radius:99px;font-size:.95rem;font-weight:600;color:var(--good);background:var(--goodbg)}
+.old .ganho{color:var(--warn);background:var(--warnbg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;border-top:1px solid var(--line);padding-top:14px;font-size:.92rem}
+dt{color:var(--soft);text-align:left}dd{margin:0;text-align:right;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <header>
+  <svg class='trofeu' viewBox='0 0 64 64' fill='#f5b301' aria-hidden='true'><path d='M18 8h28v14c0 10-6 17-14 17s-14-7-14-17z'/><path d='M18 13H8c0 10 5 15 13 15M46 13h10c0 10-5 15-13 15' fill='none' stroke='#f5b301' stroke-width='5'/><path d='M28 38h8v10h-8zM19 48h26v9H19z'/><path d='M32 13l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z' fill='#fff4c2'/></svg>
   <h1 id="total">Meus pontos</h1>
   <div id="actions" hidden><button id="refresh">Atualizar</button> <button id="logout">Sair</button></div>
 </header>
@@ -45,6 +48,7 @@ details{margin-top:10px;color:var(--soft);font-size:.9rem;overflow-wrap:anywhere
 </form>
 <div id="grid"></div>
 </main>
+<template id="icone"><svg class='trofeu' viewBox='0 0 64 64' fill='#f5b301' aria-hidden='true'><path d='M18 8h28v14c0 10-6 17-14 17s-14-7-14-17z'/><path d='M18 13H8c0 10 5 15 13 15M46 13h10c0 10-5 15-13 15' fill='none' stroke='#f5b301' stroke-width='5'/><path d='M28 38h8v10h-8zM19 48h26v9H19z'/><path d='M32 13l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z' fill='#fff4c2'/></svg></template>
 <script>
 const $ = id => document.getElementById(id);
 const KEY = 'painel-cfg';
@@ -108,6 +112,8 @@ function render(runs) {
     const today = day(last.date) === day(new Date());
     const gained = list.filter(r => day(r.date) === day(last.date)).reduce((s, r) => s + r.gained, 0);
     const card = el('article', '', today ? '' : 'old');
+    card.dataset.saldo = balance ?? -1;
+    card.insertAdjacentHTML('afterbegin', $('icone').innerHTML);
     card.append(
       el('h2', email),
       el('div', balance === null ? '?' : fmt(balance), 'saldo'),
@@ -117,13 +123,10 @@ function render(runs) {
      ['PC', last.pc], ['Status', last.status]]
       .forEach(([k, v]) => dl.append(el('dt', k), el('dd', v)));
     card.append(dl);
-    if (last.reason || last.activities) {
-      const d = el('details', '');
-      d.append(el('summary', 'Detalhes'), el('p', last.reason), el('p', last.activities));
-      card.append(d);
-    }
     return card;
   });
+  const maior = Math.max(...cards.map(c => Number(c.dataset.saldo)));
+  cards.forEach(c => c.classList.toggle('top', Number(c.dataset.saldo) === maior));
   $('grid').replaceChildren(...cards);
   $('total').textContent = cards.length ? 'Total: ' + fmt(total) + ' pontos em ' + cards.length + (cards.length === 1 ? ' conta' : ' contas') : 'Meus pontos';
   return cards.length;
